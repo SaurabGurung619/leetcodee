@@ -1,11 +1,9 @@
 class Solution:
     def isPalindrome(self, s: str) -> bool:
-        s = s.lower()
-
-        new_s = ""
-
-        for ch in s:
-            if ch.isalnum():
-                new_s = new_s + ch
-
-        return new_s == new_s[::-1]
+        s = ''.join(char.lower() for char in s if char.isalnum())
+        reverse = s[::-1]
+        if s == reverse:
+            return True
+        else:
+            return False
+        
